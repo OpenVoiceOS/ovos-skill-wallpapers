@@ -1,5 +1,5 @@
 """Real bus round-trip coverage for the ``{query}`` slot blacklist
-(``locale/en-US/query.blacklist``) and its handler-side fallback.
+(``locale/en-US/query.blacklist``).
 
 ``ovos_workshop.skills.ovos.OVOSSkill.register_intent_file`` (OVOS-INTENT-2
 §4.3) reads every ``{slot}`` in a padatious ``.intent`` template and, for
@@ -13,9 +13,8 @@ A blacklisted slot value does not stop the intent from matching: the slot
 is treated as unresolved (OVOS-INTENT-2 §4.3) and the intent still fires
 with ``query`` missing from ``match_data``.
 
-The pipeline receives ``query.blacklist`` with the intent registration, and
-``_resolve_query`` in ``__init__.py`` re-checks the bound value against the
-same file in the handler.
+The pipeline receives ``query.blacklist`` with the intent registration and
+applies it. The skill does not read the file.
 
 This suite fires real utterances through a ``MiniCroft`` and asserts on
 what the skill actually searched for (via the ``get_wallpapers`` call the
@@ -96,7 +95,7 @@ def test_deictic_query_is_not_claimed_as_topic(minicroft, text):
 @pytest.mark.timeout(60)
 def test_real_topic_query_is_claimed(minicroft):
     """Sanity check: a real topic in the same slot position still matches
-    and is actually searched for, so the blacklist/fallback path is
+    and is actually searched for, so the blacklist is
     filtering the deictic fillers specifically, not breaking the intent."""
     mc, mocked = minicroft
     text = "set the wallpaper to space"
@@ -109,8 +108,7 @@ def test_real_topic_query_is_claimed(minicroft):
 
 @pytest.mark.timeout(60)
 def test_deictic_phrase_with_real_topic_is_claimed(minicroft):
-    """Both the slot blacklist and the ``_resolve_query`` fallback match by
-    whole-value equality, not substring -- "that beach" is not "that", so a
+    """The slot blacklist matches by whole-value equality, not substring -- "that beach" is not "that", so a
     deictic word merely appearing inside a longer, genuine topic must still
     bind and be searched for verbatim."""
     mc, mocked = minicroft

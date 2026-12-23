@@ -1,14 +1,9 @@
-"""The handler-side blacklist check folds both sides the same way.
+"""The engine excludes blacklist lines that hold an accent or a hyphen.
 
-A ``{query}`` value can arrive folded by
-``ovos_spec_tools.resources.normalize_for_match``: lowercased, diacritics
-stripped, ASCII punctuation stripped, so ``celle-là`` reaches the handler
-as ``cellela`` and ``això`` as ``aixo``. ``_resolve_query`` must fold the
-blacklist lines the same way, or every accented or hyphenated line
-(``ça``, ``celle-là``, ``différente``, ``això``, ``allò``) never matches and
-the deictic word is searched as a topic. Lines that are already plain
-ASCII (``cela``, ``it``) match either way, which is why en-US never
-showed it.
+``query.blacklist`` lists deictic words such as ``ça``, ``celle-là`` and
+``això``. The pipeline gets them with the intent registration and must not
+bind one to ``{query}`` (OVOS-INTENT-2 §4.3), or the deictic word is searched
+as a topic. The skill does not read the file.
 
 One MiniCroft per locale, booted and stopped in turn (never two alive:
 ovoscope restores the process default lang at stop, and two alive restore
@@ -37,8 +32,9 @@ DEICTIC_INTENTS = ABOUT_INTENTS + [f"{SKILL_ID}:wallpaper_random"]
 
 #: (lang, utterance with a blacklisted deictic in the {query} position,
 #:  the blacklist line it binds, a real-topic utterance for the control).
-#: Every deictic here carries an accent or a hyphen, the two things
-#: normalize_for_match removes.
+#: The first cases carry an accent or a hyphen, the two things
+#: normalize_for_match removes. The pl-PL lines are in the normalized form
+#: that OVOS-INTENT-1 §2 requires, as ASR text has no punctuation.
 CASES = [
     ("sv-SE", "byt min bakgrundsbild om den här", "den här", "byt min bakgrundsbild om berg"),
     ("sv-SE", "byt min bakgrundsbild om den där", "den där", "byt min bakgrundsbild om berg"),
@@ -47,6 +43,8 @@ CASES = [
     ("fr-FR", "change le fond d'écran en différente", "différente", "change le fond d'écran en montagnes"),
     ("ca-ES", "canvia el fons de pantalla per això", "això", "canvia el fons de pantalla per muntanyes"),
     ("ca-ES", "canvia el fons de pantalla per allò", "allò", "canvia el fons de pantalla per muntanyes"),
+    ("pl-PL", "zmień tapetę o ten", "ten", "zmień tapetę o góry"),
+    ("pl-PL", "zmień tapetę o tę która", "tę która", "zmień tapetę o góry"),
 ]
 
 
