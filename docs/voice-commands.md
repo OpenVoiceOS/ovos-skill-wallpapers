@@ -32,13 +32,15 @@ The full set of sentence patterns is in [`locale/`](../locale/).
 
 ## The SlideShow context
 
-The skill sets the context `SlideShow` in your session after a request that gets a picture. An intent engine that supports context gates matches the last three intents only when the session has this context. An engine that does not support context gates ignores the requirement.
+The skill sets the context `SlideShow` in your session after a request that gets a picture. The last three intents need this context. From prerelease 3.0.0a1, ovos-core refuses a match of these intents from any intent engine when the context is absent.
+
+By default, the context expires 2 minutes after that request. The key `context.timeout` in `mycroft.conf` sets this time in minutes. The three intents that need the context do not extend it.
 
 At the last picture, "next picture" says that there are no more pictures and stays on that picture. At the first picture, "previous picture" does the same.
 
 ## The topic
 
-In the two "about" intents, the words that follow the pattern become the search topic. Some words point at something and name no topic. The en-US list of these words is:
+In the two "about" intents, the words in the place of `{query}` become the search topic. The topic can be at the end of the sentence, as in "show me a picture of cats". It can also be inside the sentence, as in "i want a space wallpaper". Some words point at something and name no topic. The en-US list of these words is:
 
 <!-- table: blacklist -->
 | Word or phrase |
@@ -54,7 +56,7 @@ In the two "about" intents, the words that follow the pattern become the search 
 | new |
 | different |
 
-When the whole topic is one of these, the skill treats the request as a random one. For example, "set the wallpaper to that" sets a random wallpaper. The comparison ignores case, accents and ASCII punctuation. Each language has its own `query.blacklist` file.
+When the whole topic is one of these, the skill treats the request as a random one. For example, "set the wallpaper to that" sets a random wallpaper. The comparison ignores case, accents and punctuation. Each language has its own `query.blacklist` file.
 
 ## Spoken answers
 

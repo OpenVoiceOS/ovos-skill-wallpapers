@@ -38,11 +38,13 @@ The skill shows a picture with `self.gui.show_image`. You see it only on a devic
 
 ## Errors
 
-The skill says that there are no more pictures in these cases:
+After a voice request, the skill says that there are no more pictures in these cases:
 
 - The search request fails or returns an HTTP error status.
 - The answer is not valid JSON or has no `data` field.
 - The search finds nothing.
+
+The skill also searches when it starts and on a wallpaper manager request. When such a search gets no picture, the skill says nothing.
 
 The picture list from the request before stays in place.
 

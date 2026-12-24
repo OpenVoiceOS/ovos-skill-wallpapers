@@ -37,7 +37,7 @@ The skill needs:
 | "next picture" | Shows the next picture. | A short sound. |
 | "set this as the wallpaper" | Sets the picture on the screen as the wallpaper. | "enjoy your new wallpaper" |
 
-Where a dialog file gives more than one answer, the skill picks one at random. "next picture" and "set this as the wallpaper" work after a picture or wallpaper request, see [Voice commands](docs/voice-commands.md).
+Where a dialog file gives more than one answer, the skill picks one at random. By default, "next picture" and "set this as the wallpaper" work for 2 minutes after a picture or wallpaper request, see [Voice commands](docs/voice-commands.md).
 
 Sentences in other languages include "muda o fundo de ecrã" (pt-PT), "change le fond d'écran" (fr-FR) and "verander mijn achtergrond" (nl-NL).
 
@@ -54,7 +54,7 @@ The [documentation index](docs/index.md) gives the reading order.
 | [Voice commands](docs/voice-commands.md) | Each intent, its sentences, the topic words and the languages. |
 | [Pictures](docs/pictures.md) | Where the pictures come from, where they go and what happens on an error. |
 | [Bus messages](docs/bus-messages.md) | The messages that the skill sends and receives. |
-| [Home screen, OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/homescreen/) | How OpenVoiceOS shows a home screen and its wallpaper. |
+| [Home screen, OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/homescreen/) | How OpenVoiceOS shows a home screen on a device with a display. |
 
 ## Credits
 
