@@ -41,5 +41,5 @@ uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
 - Each row of `golden_utterances_en-US.jsonl` names a shipped en-US intent file (`test/end2end/test_golden_labels_are_registered.py`).
 - A gated intent does not match in a session without the `SlideShow` context (`test/end2end/test_slideshow_context_gate.py`).
 - A search that gets nothing keeps the last picture list and speaks `no_more_pictures` (`test/unittests/test_empty_fetch*.py`).
-- The routing rate of the golden rows is at least 0.85 (`ovoscope_min_routing_rate` in `pyproject.toml`).
+- The routing rate of the checks in `test/end2end/` is at least 0.85 (`ovoscope_min_routing_rate` in `pyproject.toml`). The rate counts each expected-route check, and each negative check that an intent claims. A missed routing check skips its test.
 - The `en-US` locale must exist (`.github/workflows/skill-check.yml`).

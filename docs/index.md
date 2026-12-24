@@ -9,7 +9,7 @@ see: ../README.md
 
 Ask by voice for a picture or a new wallpaper, and the skill gets it from [wallhaven.cc](https://wallhaven.cc).
 
-Each request gets up to 5 pictures. Say "next picture" to see them one by one.
+Each search gets up to 5 pictures. Say "next picture" to see them one by one.
 
 For the install command and the first sentences to say, read the [README](../README.md).
 

@@ -17,7 +17,7 @@ Run this command in the environment that runs OpenVoiceOS:
 uv pip install --prerelease=allow ovos-skill-wallpapers
 ```
 
-The command allows prereleases because PyPI has the 2.x releases of this skill only as prereleases. These pages describe 2.x. Restart OpenVoiceOS after the install. The skill id is `skill-ovos-wallpapers.openvoiceos`.
+The command allows prereleases because PyPI has the 2.x releases of this skill only as prereleases. These pages describe 2.x. The skill needs `ovos-workshop` 9.6.0a1 or later. The stable release 2.1.1 of `ovos-core` does not accept that version. The `ovos-core` releases from the prerelease 2.2.4a1 accept it. Restart OpenVoiceOS after the install. The skill id is `skill-ovos-wallpapers.openvoiceos`.
 
 The skill needs:
 

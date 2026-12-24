@@ -20,7 +20,7 @@ The skill sends a `GET` request to `https://wallhaven.cc/api/v1/search`. It send
 | `categories` | `100` |
 | `q` | Your topic. The skill sends it only for a request with a topic. |
 
-The words of your topic go to wallhaven.cc. The search request has a time limit of 10 seconds.
+The words of your topic go to wallhaven.cc. The search request has a limit of 10 seconds for the connection and for each wait for data.
 
 ## The download
 
@@ -29,8 +29,10 @@ The skill takes the first 5 results and downloads each picture. It saves them in
 The skill gets pictures at these times:
 
 - When it starts.
-- On each request for a picture or a wallpaper.
+- On each request for a random picture or wallpaper, and on each request with a topic.
 - On a request from the wallpaper manager, see [Bus messages](bus-messages.md).
+
+"next picture", "previous picture" and "set this as the wallpaper" use the pictures that the skill already has.
 
 ## The screen
 

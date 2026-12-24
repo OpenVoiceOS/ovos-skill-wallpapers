@@ -32,7 +32,7 @@ The full set of sentence patterns is in [`locale/`](../locale/).
 
 ## The SlideShow context
 
-The skill sets the context `SlideShow` in your session after a request that gets a picture. The last three intents need this context. From prerelease 3.0.0a1, ovos-core refuses a match of these intents from any intent engine when the context is absent.
+The skill sets the context `SlideShow` in your session after a request that gets a picture. The last three intents need this context. The 3.x prereleases of ovos-core refuse a match of these intents from any intent engine when the context is absent.
 
 By default, the context expires 2 minutes after that request. The key `context.timeout` in `mycroft.conf` sets this time in minutes. The three intents that need the context do not extend it.
 
