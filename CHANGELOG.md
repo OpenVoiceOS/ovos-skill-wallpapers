@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.8.1a3](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/tree/2.8.1a3) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/compare/2.8.1a2...2.8.1a3)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#133](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/pull/133) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.8.1a2](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/tree/2.8.1a2) (2026-10-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/compare/2.8.1a1...2.8.1a2)
@@ -423,7 +431,6 @@
 **Merged pull requests:**
 
 - import galician translations [\#35](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/pull/35) ([JarbasAl](https://github.com/JarbasAl))
-- Add Catalan strings [\#29](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/pull/29) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [1.0.6](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/tree/1.0.6) (2024-12-02)
 
@@ -460,10 +467,6 @@
 ## [1.0.5a1](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/tree/1.0.5a1) (2024-11-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/compare/1.0.4...1.0.5a1)
-
-**Merged pull requests:**
-
-- Add Catalan strings [\#30](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/pull/30) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [1.0.4](https://github.com/OpenVoiceOS/ovos-skill-wallpapers/tree/1.0.4) (2024-11-25)
 
