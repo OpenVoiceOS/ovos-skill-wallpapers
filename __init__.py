@@ -3,7 +3,6 @@ from typing import Optional
 
 import requests
 from ovos_bus_client.message import Message
-from ovos_spec_tools.resources import normalize_for_match
 from ovos_utils.log import LOG
 from ovos_utils.xdg_utils import xdg_data_home
 
@@ -95,28 +94,6 @@ class WallpapersSkill(OVOSSkill):
                               {"provider_name": self.skill_id, "url": image}))
         self.bus.emit(Message("homescreen.wallpaper.set", {"url": image}))
 
-    def _resolve_query(self, query: Optional[str]) -> Optional[str]:
-        """padatious enforces ``locale/en-US/query.blacklist`` at match time
-        (OVOS-INTENT-2 §4.3), but padacioso has no slot-blacklist support, so
-        a deictic filler ("that", "this", "it", ...) can still bind to
-        {query} when the utterance is routed by a different pipeline stage.
-        Re-check the bound value here so the blacklist holds regardless of
-        which stage claimed the intent.
-
-        Both sides are folded with ``normalize_for_match``, the fold the
-        pipeline applies to the bound value (lowercase, diacritics and
-        ASCII punctuation stripped). Comparing a raw blacklist line against
-        the folded value let every accented or hyphenated line miss:
-        ``celle-là`` arrives as ``cellela`` and ``ça`` as ``ca``, so only
-        plain-ASCII lines such as ``cela`` and ``it`` were ever caught."""
-        if not query:
-            return None
-        blacklist = {normalize_for_match(p)
-                     for p in self.resources.load_blacklist_file("query")}
-        if normalize_for_match(query) in blacklist:
-            return None
-        return query
-
     # intents
     @intent_handler("wallpaper_random.intent")
     def handle_random_wallpaper(self, message):
@@ -139,7 +116,7 @@ class WallpapersSkill(OVOSSkill):
 
     @intent_handler("wallpaper_about.intent")
     def handle_wallpaper_about(self, message):
-        query = self._resolve_query(message.data.get("query"))
+        query = message.data.get("query")
         if not query:
             # deictic ask ("set the wallpaper to that") with no bound slot,
             # treat it the same as a random wallpaper request
@@ -154,7 +131,7 @@ class WallpapersSkill(OVOSSkill):
 
     @intent_handler("picture_about.intent")
     def handle_picture_about(self, message=None):
-        query = self._resolve_query(message.data.get("query"))
+        query = message.data.get("query")
         if not query:
             # deictic ask ("show me that picture") with no bound slot,
             # treat it the same as a random picture request
